@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 29. Практична робота № 5. Побудова інформаційних моделей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700;800&family=Fira+Code:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --desk:#CFDCEB; --dot:rgba(30,41,59,.13); --fg:#152033; --mute:#56637A; --win:#FBFBF8; --soft:#EEF1F6; --line:rgba(21,32,51,.18); --edge:#152033;
+  --word:#2B579A; --canva:#7D2AE8; --m3d:#EA580C; --calc:#15803D; --conc:#BE185D; --sys:#334155;
+  --ok:#0B7A3E; --ok-bg:#DCF5E5; --bad:#B3261E; --bad-bg:#FFE3DE;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --desk:#0E1424; --dot:rgba(255,255,255,.07); --fg:#E7ECF5; --mute:#A3AEC2; --win:#182033; --soft:#212B42; --line:rgba(231,236,245,.16); --edge:#8FA3C7;
+    --word:#6E9BE0; --canva:#A879F7; --m3d:#FB923C; --calc:#4ADE80; --conc:#F472B6; --sys:#94A3B8;
+    --ok:#7BE3A8; --ok-bg:#12301F; --bad:#FF9E95; --bad-bg:#3A1B18;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --desk:#0E1424; --dot:rgba(255,255,255,.07); --fg:#E7ECF5; --mute:#A3AEC2; --win:#182033; --soft:#212B42; --line:rgba(231,236,245,.16); --edge:#8FA3C7;
+  --word:#6E9BE0; --canva:#A879F7; --m3d:#FB923C; --calc:#4ADE80; --conc:#F472B6; --sys:#94A3B8;
+  --ok:#7BE3A8; --ok-bg:#12301F; --bad:#FF9E95; --bad-bg:#3A1B18;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--desk);color:var(--fg);font:400 16px/1.6 "Rubik","Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;
+  background-image:radial-gradient(var(--dot) 1.5px,transparent 1.6px);background-size:22px 22px;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:1060px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+h1,h2,h3{margin:0;line-height:1.15}
+h1,h2{font-family:"Pixelify Sans","Rubik",sans-serif;font-weight:700}
+h3{font-size:18px;font-weight:800;margin:16px 0 8px}
+p{margin:0 0 12px}
+.mono{font-family:"Fira Code",ui-monospace,Consolas,monospace}
+.note{font-size:14px;color:var(--mute)}
+kbd{font:700 13px "Fira Code",monospace;background:var(--soft);border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:0 5px;white-space:nowrap}
+b.ui{font-weight:700;background:var(--soft);border-radius:5px;padding:0 5px}
+button{font-family:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--m3d);outline-offset:2px}
+.btn{font:700 15px "Rubik",sans-serif;background:var(--fg);color:var(--win);border:0;border-radius:8px;padding:10px 18px;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.btn:hover{filter:brightness(1.1)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.red{background:#DC2626;color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.msg{min-height:1.5em;margin:10px 0 0;font-weight:700}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--bad)}
+.pts{font:700 12px "Fira Code",monospace;padding:2px 9px;border-radius:6px;background:rgba(255,255,255,.22);color:#fff;white-space:nowrap;margin-left:auto}
+
+/* windows */
+.win{background:var(--win);border:2px solid var(--edge);border-radius:12px;box-shadow:8px 8px 0 rgba(21,32,51,.16);overflow:hidden;margin-top:26px}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 12px;color:#fff;background:var(--app,var(--sys));font:700 15px "Rubik",sans-serif}
+.bar .dots{display:flex;gap:6px}
+.bar .dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.55);display:block}
+.bar .dots i:first-child{background:#FCA5A5}
+.bar .ttl{font-family:"Pixelify Sans","Rubik",sans-serif;font-size:17px;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu{display:flex;gap:16px;flex-wrap:wrap;padding:4px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);background:var(--soft)}
+.body{padding:clamp(14px,3vw,22px)}
+
+/* top */
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 0 0}
+.who{display:flex;gap:8px;align-items:center;flex:1 1 260px;justify-content:flex-end}
+.who label{font-weight:800}
+.who input{flex:0 1 260px;min-width:0;font:inherit;padding:9px 12px;border:2px solid var(--edge);border-radius:8px;background:var(--win);color:var(--fg)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(30px,5.4vw,52px)}
+.hero h1 span{color:var(--m3d)}
+.chip{display:inline-block;font:700 12px "Fira Code",monospace;padding:3px 10px;border-radius:6px;background:var(--soft);margin-bottom:10px}
+.fan{height:300px;perspective:1000px;display:flex;align-items:center;justify-content:center;position:relative}
+.fan .stk{position:relative;width:200px;height:150px;transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-28deg);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:rotateX(18deg) rotateY(-20deg) translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.fan .stk{animation:none}}
+.mw{position:absolute;inset:0;border-radius:10px;border:2px solid var(--edge);background:var(--win);overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.18);transition:transform .5s cubic-bezier(.2,.8,.2,1);cursor:pointer;text-decoration:none;color:var(--fg)}
+.mw .mb{height:20px;background:var(--app);color:#fff;font:700 11px "Rubik",sans-serif;padding:2px 8px;white-space:nowrap;overflow:hidden}
+.mw .mc{padding:8px;font-size:11px;line-height:1.35}
+.mw svg{width:100%;height:110px;display:block}
+.plan{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:12px 0 0;list-style:none}
+.plan li{font:600 13px "Rubik",sans-serif;padding:4px 10px;border-radius:999px;background:var(--win);border:1.5px solid var(--line)}
+.safety{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.safety li{flex:1 1 200px;padding:8px 12px;border-radius:8px;background:var(--soft);font-size:14.5px}
+
+/* tz */
+.tz{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.tz{grid-template-columns:1fr}}
+.doc{background:#fff;color:#222;border-radius:6px;padding:18px 20px;font:15.5px/1.6 Georgia,"Times New Roman",serif;border:1px solid #d6dbe3;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.doc h4{font:700 17px Georgia,serif;margin:0 0 6px;text-align:center}
+.doc table{border-collapse:collapse;width:100%;font:14px Arial,sans-serif}
+.doc td,.doc th{border:1px solid #9aa6b8;padding:4px 8px;text-align:left}
+.doc th{background:#DCE6F5}
+.goal{border-left:6px solid var(--m3d);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0}
+
+/* steps */
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--soft);border:1.5px solid transparent}
+.steps li::before{content:counter(s);font:700 18px "Pixelify Sans",sans-serif;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--app);color:#fff}
+.steps li.dn{border-color:var(--ok);background:var(--ok-bg)}
+.steps li input{width:22px;height:22px;margin-top:4px;accent-color:var(--ok)}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.crit{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.crit li label{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;border:1.5px dashed var(--line);cursor:pointer}
+.crit li input{width:20px;height:20px;accent-color:var(--ok)}
+.crit li input:checked~span{font-weight:700}
+.crit li b{font:700 13px "Fira Code",monospace;color:var(--mute)}
+.box{border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--win)}
+.box h4{margin:0 0 8px;font:700 15px "Rubik",sans-serif}
+.exsvg{width:100%;height:auto;display:block;background:#fff;border-radius:8px;border:1px solid #d6dbe3}
+
+/* room constructor */
+.rc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.rc{grid-template-columns:1fr}}
+.view{position:relative;height:360px;border-radius:12px;background:linear-gradient(#EAF1FA,#D5E1EF);border:2px solid var(--edge);perspective:1100px;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+:root[data-theme="dark"] .view{background:linear-gradient(#1C2740,#121A2C)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .view{background:linear-gradient(#1C2740,#121A2C)}}
+.view .vbtns{position:absolute;left:10px;top:10px;z-index:5;display:flex;gap:6px}
+.view .vbtns button{font:700 13px "Rubik",sans-serif;padding:5px 10px;border-radius:7px;border:2px solid var(--edge);background:var(--win);color:var(--fg);cursor:pointer}
+.view .vbtns button[aria-pressed="true"]{background:var(--fg);color:var(--win)}
+.view .hint{position:absolute;right:10px;bottom:8px;font-size:12px;color:var(--mute);z-index:5}
+.floor{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1);background-color:#F2E3C6;
+  background-image:linear-gradient(rgba(120,90,40,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(120,90,40,.25) 1px,transparent 1px);border:2px solid #5B4636}
+.floor.drag{transition:none}
+@media (prefers-reduced-motion:reduce){.floor{transition:none}}
+.wall{position:absolute;background:#CDEBC9;border:2px solid #5B4636;opacity:0;transition:opacity .6s}
+.is3d .wall{opacity:1}
+.wback{left:0;transform-origin:50% 100%;transform:rotateX(-90deg)}
+.wleft{top:0;transform-origin:100% 50%;transform:rotateY(90deg)}
+.wwin{position:absolute;background:#BFE3FF;border:2px solid #fff;box-shadow:0 0 0 1px #5B4636}
+.wboard{position:absolute;background:#1F3B2D;border:2px solid #8B6B4A}
+.w2d{position:absolute;height:8px;top:-5px;background:#60A5FA;border:1px solid #1E3A8A;border-radius:2px}
+.b2d{position:absolute;width:8px;left:-5px;background:#1F3B2D;border-radius:2px}
+.d2d{position:absolute;height:8px;bottom:-5px;background:#A16207;border-radius:2px}
+.lbl{position:absolute;font:700 11px "Fira Code",monospace;color:#5B4636;white-space:nowrap}
+.dk{position:absolute;transform-style:preserve-3d}
+.dk>i{position:absolute;display:block}
+.dk .t{inset:0;background:#F59E0B;border:1.5px solid #7C4A03}
+.dk .f{left:0;top:100%;width:100%;background:#B45309;transform-origin:50% 0;transform:rotateX(90deg)}
+.dk .r{left:100%;top:0;height:100%;background:#92400E;transform-origin:0 50%;transform:rotateY(-90deg)}
+.dk.tch .t{background:#64748B;border-color:#1E293B}.dk.tch .f{background:#475569}.dk.tch .r{background:#334155}
+.ctl .sl{display:grid;grid-template-columns:9.5em 1fr 3.2em;gap:8px;align-items:center;margin-bottom:8px}
+.ctl .sl input{width:100%;accent-color:var(--m3d)}
+.ctl .sl output{font:700 15px "Fira Code",monospace;text-align:right}
+.ctl .sl.right label{color:var(--ok)}.ctl .sl.wrong label{color:var(--bad)}
+.warn{color:var(--bad);font-weight:700;font-size:14px;min-height:1.4em}
+
+/* math */
+.mrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 8.5em;gap:8px;align-items:center;padding:9px 10px;border-radius:10px;background:var(--soft);margin-bottom:6px;border:1.5px solid transparent}
+@media (max-width:700px){.mrow{grid-template-columns:1fr 1fr}.mrow .q{grid-column:1/-1}}
+.mrow select,.mrow input{font:inherit;padding:6px 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--win);color:var(--fg);min-width:0;width:100%}
+.mrow input{font-family:"Fira Code",monospace}
+.mrow.right{border-color:var(--ok);background:var(--ok-bg)}
+.mrow.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.calcpad{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;padding:10px;border-radius:10px;background:var(--soft)}
+.calcpad input{font:700 16px "Fira Code",monospace;padding:7px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--win);color:var(--fg);flex:1 1 180px;min-width:0}
+.calcpad output{font:700 18px "Fira Code",monospace;min-width:5em}
+
+/* conclusions */
+.qrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 10px;border-radius:10px;margin-bottom:6px;background:var(--soft);border:1.5px solid transparent}
+.qrow label{flex:1 1 300px;font-weight:600}
+.qrow select{font:inherit;padding:6px 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--win);color:var(--fg)}
+.qrow.right{border-color:var(--ok);background:var(--ok-bg)}
+.qrow.wrong{border-color:var(--bad);background:var(--bad-bg)}
+
+/* summary */
+.sum{width:100%;border-collapse:collapse;font-size:15px}
+.sum td,.sum th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+.sum td:last-child,.sum th:last-child{text-align:right;font-family:"Fira Code",monospace;white-space:nowrap}
+.grade{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.grade .big{font:700 64px/1 "Pixelify Sans",sans-serif;color:var(--m3d)}
+
+/* taskbar */
+.taskbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:color-mix(in srgb,var(--win) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:2px solid var(--edge);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.taskbar::-webkit-scrollbar{display:none}
+.taskbar a{flex:none;display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--fg);font:700 13px "Rubik",sans-serif;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--win)}
+.taskbar a i{width:14px;height:14px;border-radius:4px;background:var(--app);display:block}
+.taskbar a.full{border-color:var(--ok)}
+.taskbar .clk{margin-left:auto;flex:none;font:700 14px "Fira Code",monospace;padding:6px 12px;border-radius:8px;background:var(--fg);color:var(--win);text-decoration:none}
+footer{margin:30px 0 20px;color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <button type="button" class="btn red" id="clearTop">Очистити</button>
+    <div class="who"><label for="name">Ім’я</label><input id="name" type="text" autocomplete="off"></div>
+  </div>
+
+  <section class="win" style="--app:var(--sys)" aria-labelledby="h1">
+    <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">ПР5.exe — Практична робота № 5</span></div>
+    <div class="body hero">
+      <div>
+        <span class="chip">УРОК 29 · 45 ХВ · 12 БАЛІВ</span>
+        <h1 id="h1">Будуємо <span>інформаційні моделі</span> у різних програмах</h1>
+        <p style="margin-top:12px;font-size:17px">Один об’єкт — кабінет інформатики. П’ять моделей у п’яти середовищах: текстовий документ, Canva, 3D-конструктор, калькулятор і висновки. Внизу екрана — панель завдань і твої бали.</p>
+        <ul class="plan" aria-label="План уроку">
+          <li>ТЗ · 3 хв</li><li>Word · 12 хв</li><li>Canva · 12 хв</li><li>3D · 5 хв</li><li>Обчислення · 7 хв</li><li>Висновки · 3 хв</li><li>Підсумок · 3 хв</li>
+        </ul>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <div class="stk" id="stk">
+          <a class="mw" href="#w1" style="--app:var(--word)"><div class="mb">Word — таблиця</div><div class="mc"><b>Властивість | Значення</b><br>Довжина | 8 м<br>Ширина | 6 м<br>Вікна | 3</div></a>
+          <a class="mw" href="#w2" style="--app:var(--canva)"><div class="mb">Canva — план</div><svg viewBox="0 0 200 110"><rect x="20" y="12" width="160" height="88" fill="#fff" stroke="#333" stroke-width="2"/><g fill="#F59E0B"><rect x="70" y="26" width="18" height="9"/><rect x="100" y="26" width="18" height="9"/><rect x="130" y="26" width="18" height="9"/><rect x="70" y="52" width="18" height="9"/><rect x="100" y="52" width="18" height="9"/><rect x="130" y="52" width="18" height="9"/><rect x="70" y="78" width="18" height="9"/><rect x="100" y="78" width="18" height="9"/><rect x="130" y="78" width="18" height="9"/></g><rect x="17" y="30" width="5" height="50" fill="#1F3B2D"/></svg></a>
+          <a class="mw" href="#w3" style="--app:var(--m3d)"><div class="mb">3D-конструктор</div><svg viewBox="0 0 200 110"><polygon points="100,20 180,55 100,95 20,55" fill="#F2E3C6" stroke="#5B4636" stroke-width="2"/><polygon points="20,55 100,20 100,0 20,35" fill="#CDEBC9" stroke="#5B4636" stroke-width="2"/><g fill="#F59E0B" stroke="#7C4A03"><polygon points="90,50 104,56 96,60 82,54"/><polygon points="110,58 124,64 116,68 102,62"/><polygon points="70,58 84,64 76,68 62,62"/></g></svg></a>
+          <a class="mw" href="#w4" style="--app:var(--calc)"><div class="mb">Калькулятор</div><div class="mc mono" style="font-size:13px">S = a · b<br>P = 2 · (a + b)<br>N = 2 · k</div></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="win" style="--app:var(--sys)" aria-label="Інструктаж з безпеки">
+    <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Інструктаж з БЖД</span></div>
+    <div class="body"><ul class="safety">
+      <li>Сиди рівно, екран — на відстані витягнутої руки.</li>
+      <li>Не торкайся дротів, розеток і задньої панелі комп’ютера.</li>
+      <li>Не їж і не пий біля клавіатури.</li>
+      <li>Кожні 15–20 хв — вправа для очей: подивись удалину.</li>
+    </ul></div>
+  </section>
+
+  <!-- TZ -->
+  <section class="win" id="tz" style="--app:var(--sys)">
+    <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">ТЗ.txt — технічне завдання</span></div>
+    <div class="body">
+      <div class="tz">
+        <div class="doc"><h4>Паспорт кабінету інформатики № 6</h4>
+          Кабінет має форму прямокутника: довжина <b>8 м</b>, ширина <b>6 м</b>, висота <b>3 м</b>. На одній довгій стіні — <b>3 вікна</b>, на протилежній — <b>двері</b> шириною <b>1 м</b>, ближче до дошки. Дошка висить на короткій стіні, біля неї стоїть стіл учителя. Учнівські парти стоять у <b>3 ряди</b>, у кожному ряду по <b>4 парти</b>. За кожною партою сидять <b>2 учні</b>. Стіни пофарбовано у світло-зелений колір, на підлозі — лінолеум.</div>
+        <div>
+          <p class="goal"><b>Мета моделювання:</b> підготувати кабінет до ремонту й розсадити учнів. Тому істотні властивості — розміри, вікна, двері, розстановка парт, кількість учнів.</p>
+          <p class="note">Усі п’ять моделей будуй за цим паспортом. Перші дві створюєш у програмах на комп’ютері, наступні три — просто на цій сторінці.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- W1 WORD -->
+  <section class="win" id="w1" style="--app:var(--word)">
+    <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Завдання 1 · Word / Google Документи — словесна й таблична моделі</span><span class="pts" id="pw">0 з 3</span></div>
+    <div class="menu" aria-hidden="true"><span>Файл</span><span>Основне</span><span>Вставлення</span><span>Макет</span><span>Вигляд</span></div>
+    <div class="body two">
+      <div>
+        <ol class="steps" data-steps="w">
+          <li><span>Відкрий <b>Word</b> або <b>Google Документи</b>. Створи новий документ і збережи його як <b class="ui">ПР5_Прізвище</b>.</span><input type="checkbox" aria-label="Крок виконано"></li>
+          <li><span>Напиши заголовок <b>«Інформаційні моделі кабінету інформатики»</b>. Застосуй стиль <b class="ui">Заголовок 1</b>, вирівняй по центру.</span><input type="checkbox" aria-label="Крок виконано"></li>
+          <li><span>Підзаголовок <b>«1. Словесна модель»</b>. Опиши кабінет своїми словами в 4–5 реченнях. Не переписуй паспорт дослівно — залиш лише те, що потрібно для ремонту й розсадки.</span><input type="checkbox" aria-label="Крок виконано"></li>
+          <li><span>Підзаголовок <b>«2. Таблична модель»</b>. <b class="ui">Вставлення → Таблиця</b>: 2 стовпці × 8 рядків. Шапка: «Властивість», «Значення».</span><input type="checkbox" aria-label="Крок виконано"></li>
+          <li><span>Заповни 7 властивостей: довжина, ширина, висота, кількість вікон, кількість рядів, парт у ряду, кількість учнів.</span><input type="checkbox" aria-label="Крок виконано"></li>
+          <li><span>Оформи таблицю: шапка жирна з заливкою (<b class="ui">Заливка</b>), межі всіх клітинок, вирівняй ширину стовпців.</span><input type="checkbox" aria-label="Крок виконано"></li>
+          <li><span>Підзаголовок <b>«3. Графічна модель»</b> — сюди вставиш план із Canva. Збережи документ <kbd>Ctrl</kbd>+<kbd>S</kbd>.</span><input type="checkbox" aria-label="Крок виконано"></li>
+        </ol>
+      </div>
+      <div>
+        <div class="box"><h4>Приблизно так виглядатиме документ</h4>
+          <div class="doc" style="font-size:13px;padding:14px">
+            <h4 style="font-size:15px">Інформаційні моделі кабінету інформатики</h4>
+            <b>1. Словесна модель</b><p style="margin:4px 0 8px;color:#666">Кабінет інформатики № 6 — прямокутна кімната… (4–5 речень)</p>
+            <b>2. Таблична модель</b>
+            <table style="margin:4px 0 8px"><tr><th>Властивість</th><th>Значення</th></tr><tr><td>Довжина</td><td>8 м</td></tr><tr><td>Ширина</td><td>…</td></tr><tr><td>…</td><td>…</td></tr></table>
+            <b>3. Графічна модель</b><p style="margin:4px 0 0;color:#666">[план із Canva]</p>
+          </div>
+        </div>
+        <div class="box" style="margin-top:12px"><h4>Самоперевірка (бали підтвердить учитель)</h4>
+          <ul class="crit" data-crit="w">
+            <li><label><input type="checkbox" data-v="0.5"><span>Файл названо «ПР5_Прізвище», є заголовок</span><b>0,5</b></label></li>
+            <li><label><input type="checkbox" data-v="1"><span>Словесна модель: 4–5 речень з істотними властивостями</span><b>1</b></label></li>
+            <li><label><input type="checkbox" data-v="1"><span>Таблична модель: 7 властивостей зі значеннями</span><b>1</b></label></li>
+            <li><label><input type="checkbox" data-v="0.5"><span>Таблицю оформлено: жирна шапка, заливка, межі</span><b>0,5</b></label></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- W2 CANVA -->
+  <section class="win" id="w2" style="--app:var(--canva)">
+    <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Завдання 2 · Canva — графічна модель (план вид зверху)</span><span class="pts" id="pc">0 з 3</span></div>
+    <div class="menu" aria-hidden="true"><span>Design</span><span>Elements</span><span>Text</span><span>Uploads</span><span>Share</span></div>
+    <div class="body two">
+      <div>
+        <p><b>Масштаб: 1 м = 100 px.</b> Тоді кабінет 8 × 6 м — це прямокутник 800 × 600 px.</p>
+        <ol class="steps" data-steps="c">
+          <li><span><b class="ui">Create a design → Custom size</b> 1000 × 800 px. Залишаємо поля для підписів.</span><input type="checkbox" aria-label="Крок виконано"></li>
+          <li><span>Кімната: прямокутник (<kbd>R</kbd>) 800 × 600 px, світла заливка, контур <b class="ui">Border style</b> 4 px.</span><input type="checkbox" aria-label="Крок виконано"></li>
+          <li><span>Парта: прямокутник 120 × 60 px помаранчевого кольору. Дублюй <kbd>Ctrl</kbd>+<kbd>D</kbd> і розстав <b>3 ряди по 4 парти</b>. Вирівняй через <b class="ui">Position → Align</b>, згрупуй ряд <kbd>Ctrl</kbd>+<kbd>G</kbd>.</span><input type="checkbox" aria-label="Крок виконано"></li>
+          <li><span>Дошка — темна смужка на короткій стіні, поряд стіл учителя (сірий прямокутник). Вікна — 3 блакитні смужки на довгій стіні. Двері — коричнева смужка 100 px на протилежній стіні біля дошки.</span><input type="checkbox" aria-label="Крок виконано"></li>
+          <li><span>Текст (<kbd>T</kbd>): назва «План кабінету інформатики (вид зверху)» і підписи розмірів «8 м» та «6 м» біля стін.</span><input type="checkbox" aria-label="Крок виконано"></li>
+          <li><span>Легенда (умовні позначення): маленький квадратик кожного кольору + підпис: парта, стіл учителя, дошка, вікно, двері.</span><input type="checkbox" aria-label="Крок виконано"></li>
+          <li><span><b class="ui">Share → Download → PNG</b>. У документі під «3. Графічна модель»: <b class="ui">Вставлення → Зображення</b>, зміни розмір кутовим маркером. Збережи документ.</span><input type="checkbox" aria-label="Крок виконано"></li>
+        </ol>
+      </div>
+      <div>
+        <div class="box"><h4>Приклад оформлення плану (інша кімната — спальня 4 × 3 м)</h4>
+          <svg class="exsvg" viewBox="0 0 520 400" role="img" aria-label="Приклад плану спальні з легендою">
+            <text x="260" y="26" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#222">План спальні (вид зверху)</text>
+            <rect x="40" y="50" width="400" height="300" fill="#F7F3EA" stroke="#333" stroke-width="4"/>
+            <rect x="140" y="46" width="120" height="8" fill="#60A5FA"/>
+            <rect x="380" y="346" width="80" height="8" fill="#A16207" transform="translate(-20 0)"/>
+            <rect x="60" y="70" width="140" height="200" fill="#A78BFA"/><rect x="60" y="70" width="140" height="40" fill="#C4B5FD"/>
+            <rect x="370" y="70" width="60" height="140" fill="#64748B"/>
+            <rect x="240" y="250" width="100" height="50" fill="#F59E0B"/>
+            <text x="240" y="372" text-anchor="middle" font-family="Arial" font-size="15" fill="#222">4 м</text>
+            <text x="28" y="205" text-anchor="middle" font-family="Arial" font-size="15" fill="#222" transform="rotate(-90 28 205)">3 м</text>
+            <g font-family="Arial" font-size="13" fill="#222"><rect x="452" y="70" width="14" height="14" fill="#A78BFA"/><text x="470" y="82">ліжко</text><rect x="452" y="94" width="14" height="14" fill="#64748B"/><text x="470" y="106">шафа</text><rect x="452" y="118" width="14" height="14" fill="#F59E0B"/><text x="470" y="130">стіл</text><rect x="452" y="142" width="14" height="14" fill="#60A5FA"/><text x="470" y="154">вікно</text><rect x="452" y="166" width="14" height="14" fill="#A16207"/><text x="470" y="178">двері</text></g>
+          </svg>
+        </div>
+        <div class="box" style="margin-top:12px"><h4>Самоперевірка (бали підтвердить учитель)</h4>
+          <ul class="crit" data-crit="c">
+            <li><label><input type="checkbox" data-v="1"><span>Кімната в масштабі, 12 парт у 3 ряди по 4</span><b>1</b></label></li>
+            <li><label><input type="checkbox" data-v="0.5"><span>Є дошка, стіл учителя, 3 вікна, двері</span><b>0,5</b></label></li>
+            <li><label><input type="checkbox" data-v="0.5"><span>Назва плану й підписи розмірів</span><b>0,5</b></label></li>
+            <li><label><input type="checkbox" data-v="0.5"><span>Легенда з умовними позначеннями</span><b>0,5</b></label></li>
+            <li><label><input type="checkbox" data-v="0.5"><span>План вставлено як PNG у документ</span><b>0,5</b></label></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- W3 3D -->
+  <section class="win" id="w3" style="--app:var(--m3d)">
+    <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Завдання 3 · 3D-конструктор — комп’ютерна модель</span><span class="pts" id="p3">0 з 2</span></div>
+    <div class="body">
+      <p>Налаштуй параметри так, щоб модель відповідала паспорту кабінету. Перемикай «План» і «3D» — це та сама модель у двох виглядах. У режимі 3D тягни, щоб обертати.</p>
+      <div class="rc">
+        <div class="view" id="view">
+          <div class="vbtns" role="group" aria-label="Вигляд"><button type="button" data-m="2d" aria-pressed="false">План</button><button type="button" data-m="3d" aria-pressed="true">3D</button></div>
+          <div class="floor" id="floor"></div>
+          <span class="hint" id="vhint">тягни, щоб обертати</span>
+        </div>
+        <div class="ctl">
+          <div class="sl" data-k="a"><label for="ra">Довжина, м</label><input id="ra" type="range" min="4" max="12" value="10"><output></output></div>
+          <div class="sl" data-k="b"><label for="rb">Ширина, м</label><input id="rb" type="range" min="4" max="9" value="5"><output></output></div>
+          <div class="sl" data-k="w"><label for="rw">Вікна</label><input id="rw" type="range" min="1" max="5" value="2"><output></output></div>
+          <div class="sl" data-k="r"><label for="rr">Ряди парт</label><input id="rr" type="range" min="1" max="4" value="2"><output></output></div>
+          <div class="sl" data-k="n"><label for="rn">Парт у ряду</label><input id="rn" type="range" min="1" max="6" value="3"><output></output></div>
+          <p class="warn" id="warn"></p>
+          <button type="button" class="btn" id="m3chk">Перевірити модель</button>
+          <p class="msg" id="m3msg"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- W4 CALC -->
+  <section class="win" id="w4" style="--app:var(--calc)">
+    <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Завдання 4 · Калькулятор — математична модель</span><span class="pts" id="p4">0 з 3</span></div>
+    <div class="body">
+      <p>Для кожного запитання обери формулу (математичну модель) і запиши відповідь числом. Рахувати можна на калькуляторі нижче: знаки <span class="mono">+ − * /</span> і дужки.</p>
+      <div class="calcpad"><label for="cin" style="font-weight:700">Калькулятор</label><input id="cin" type="text" inputmode="decimal" autocomplete="off" placeholder="2*(8+6)"><output id="cout">= </output></div>
+      <div id="math"></div>
+      <button type="button" class="btn" id="mchk">Перевірити</button>
+      <p class="msg" id="mmsg"></p>
+    </div>
+  </section>
+
+  <!-- W5 CONC -->
+  <section class="win" id="w5" style="--app:var(--conc)">
+    <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Завдання 5 · Висновки — яка модель для чого</span><span class="pts" id="p5">0 з 1</span></div>
+    <div class="body">
+      <div id="conc"></div>
+      <button type="button" class="btn" id="cchk">Перевірити</button>
+      <p class="msg" id="cmsg"></p>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="win" id="sum" style="--app:var(--sys)">
+    <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Підсумок.log</span></div>
+    <div class="body">
+      <table class="sum" id="sumT"></table>
+      <div class="grade"><span class="big" id="gBig">0</span><div><b id="gWho">Оцінка за практичну роботу</b><br><span class="note">Бали за завдання 1 і 2 — самоперевірка. Покажи вчителю документ із планом, і він підтвердить оцінку.</span></div></div>
+    </div>
+  </section>
+
+  <footer><span>Інформатика, 6 клас. Тема 5 «Моделювання», урок 29. Практична робота № 5.</span><button type="button" class="btn red sm" id="clearBottom">Очистити</button></footer>
+</div>
+
+<nav class="taskbar" aria-label="Панель завдань">
+  <a href="#tz" style="--app:var(--sys)"><i></i>ТЗ</a>
+  <a href="#w1" style="--app:var(--word)" data-tb="w"><i></i>1 Word</a>
+  <a href="#w2" style="--app:var(--canva)" data-tb="c"><i></i>2 Canva</a>
+  <a href="#w3" style="--app:var(--m3d)" data-tb="m3"><i></i>3 3D</a>
+  <a href="#w4" style="--app:var(--calc)" data-tb="ma"><i></i>4 Обчислення</a>
+  <a href="#w5" style="--app:var(--conc)" data-tb="co"><i></i>5 Висновки</a>
+  <a href="#sum" class="clk" id="clk">0 / 12</a>
+</nav>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fmt(n){return String(Math.round(n*100)/100).replace(".",",");}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var store={get:function(k){try{return window.localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}};
+var resets=[];
+var P={w:0,c:0,m3:0,ma:0,co:0},MAX={w:3,c:3,m3:2,ma:3,co:1};
+var NAMES={w:"1. Word: словесна й таблична моделі (самоперевірка)",c:"2. Canva: графічна модель (самоперевірка)",m3:"3. 3D-конструктор: комп’ютерна модель",ma:"4. Математична модель",co:"5. Висновки"};
+var PID={w:"pw",c:"pc",m3:"p3",ma:"p4",co:"p5"};
+
+var nameIn=$("#name");nameIn.value=store.get("u29_name")||"";
+nameIn.addEventListener("input",function(){store.set("u29_name",nameIn.value);update();});
+
+/* hero fan */
+(function(){
+  var ws=$$("#stk .mw");
+  function lay(spread){ws.forEach(function(w,i){var k=i-(ws.length-1)/2;w.style.transform=spread?"translateX("+(k*70)+"px) translateZ("+(-Math.abs(k)*30)+"px) rotateY("+(k*8)+"deg)":"translateZ("+(-i*28)+"px) translate("+(i*16)+"px,"+(-i*14)+"px)";w.style.zIndex=10-i;});}
+  lay(false);var stk=$("#stk");
+  stk.parentNode.addEventListener("mouseenter",function(){lay(true);});stk.parentNode.addEventListener("mouseleave",function(){lay(false);});
+  stk.parentNode.addEventListener("touchstart",function(){lay(true);},{passive:true});
+})();
+
+/* step checkboxes */
+$$("ol.steps").forEach(function(ol){
+  $$("li",ol).forEach(function(li){var c=$("input",li);c.addEventListener("change",function(){li.classList.toggle("dn",c.checked);});});
+  resets.push(function(){$$("li",ol).forEach(function(li){$("input",li).checked=false;li.classList.remove("dn");});});
+});
+/* criteria */
+$$("ul.crit").forEach(function(ul){
+  var k=ul.getAttribute("data-crit");
+  function calc(){var s=0;$$("input",ul).forEach(function(c){if(c.checked)s+=parseFloat(c.getAttribute("data-v"));});P[k]=s;update();}
+  $$("input",ul).forEach(function(c){c.addEventListener("change",calc);});
+  resets.push(function(){$$("input",ul).forEach(function(c){c.checked=false;});P[k]=0;});
+});
+
+/* ===== 3D ROOM ===== */
+(function(){
+  var view=$("#view"),floor=$("#floor"),mode="3d",rz=-32;
+  var IN={a:$("#ra"),b:$("#rb"),w:$("#rw"),r:$("#rr"),n:$("#rn")};
+  var GOAL={a:8,b:6,w:3,r:3,n:4};
+  var UNIT={a:" м",b:" м",w:"",r:"",n:""};
+  function U(a,b){var vw=view.clientWidth||500;return Math.max(14,Math.floor(Math.min(38,(vw-90)/a,(mode==="3d"?230:300)/b)));}
+  function desk(x,y,w,d,h,cls){
+    var e=el("div","dk"+(cls?" "+cls:""));e.style.left=x+"px";e.style.top=y+"px";e.style.width=w+"px";e.style.height=d+"px";
+    e.innerHTML='<i class="t" style="transform:translateZ('+h+'px)"></i><i class="f" style="height:'+h+'px"></i><i class="r" style="width:'+h+'px"></i>';
+    return e;
+  }
+  function build(){
+    var v={};Object.keys(IN).forEach(function(k){v[k]=+IN[k].value;var s=IN[k].parentNode;$("output",s).textContent=v[k]+UNIT[k];s.classList.remove("right","wrong");});
+    var u=U(v.a,v.b),W=v.a*u,D=v.b*u,H=Math.round(1.8*u);
+    floor.style.width=W+"px";floor.style.height=D+"px";floor.style.backgroundSize=u+"px "+u+"px";
+    floor.innerHTML="";
+    // back wall with windows
+    var wb=el("div","wall wback");wb.style.top=(-H)+"px";wb.style.width=W+"px";wb.style.height=H+"px";
+    var wl=el("div","wall wleft");wl.style.left=(-H)+"px";wl.style.width=H+"px";wl.style.height=D+"px";
+    for(var i=0;i<v.w;i++){
+      var cx=(i+1)*W/(v.w+1),ww=Math.min(1.3*u,W/(v.w+1)*0.7);
+      var wi=el("div","wwin");wi.style.left=(cx-ww/2)+"px";wi.style.width=ww+"px";wi.style.top=(H*0.2)+"px";wi.style.height=(H*0.55)+"px";wb.appendChild(wi);
+      var w2=el("div","w2d");w2.style.left=(cx-ww/2)+"px";w2.style.width=ww+"px";floor.appendChild(w2);
+    }
+    var bd=el("div","wboard");bd.style.left=(H*0.2)+"px";bd.style.width=(H*0.45)+"px";bd.style.top=(D*0.25)+"px";bd.style.height=(D*0.5)+"px";wl.appendChild(bd);
+    var b2=el("div","b2d");b2.style.top=(D*0.25)+"px";b2.style.height=(D*0.5)+"px";floor.appendChild(b2);
+    var d2=el("div","d2d");d2.style.left=(0.6*u)+"px";d2.style.width=u+"px";floor.appendChild(d2);
+    floor.appendChild(wb);floor.appendChild(wl);
+    // teacher desk
+    floor.appendChild(desk(0.7*u,D/2-0.6*u,0.7*u,1.2*u,0.75*u,"tch"));
+    // student desks
+    var x0=2.0,x1=v.a-0.4,y0=0.5,y1=v.b-0.5,sx=(x1-x0)/v.n,sy=(y1-y0)/v.r;
+    var dw=Math.min(1.2,sx-0.35),dd=Math.min(0.6,sy-0.6),crowd=dw<0.7||dd<0.4;
+    dw=Math.max(dw,0.3);dd=Math.max(dd,0.2);
+    for(var r=0;r<v.r;r++)for(var n=0;n<v.n;n++){
+      floor.appendChild(desk((x0+sx*(n+.5)-dw/2)*u,(y0+sy*(r+.5)-dd/2)*u,dw*u,dd*u,0.75*u));
+    }
+    var la=el("div","lbl",v.a+" м");la.style.left=(W/2-12)+"px";la.style.top=(D+8)+"px";floor.appendChild(la);
+    var lb=el("div","lbl",v.b+" м");lb.style.left=(W+8)+"px";lb.style.top=(D/2-8)+"px";floor.appendChild(lb);
+    $("#warn").textContent=crowd?"Парти не вміщуються: між ними немає проходів. Зменш кількість парт або збільш кімнату.":"";
+    apply();
+  }
+  function apply(){
+    floor.style.transform=mode==="3d"?"rotateX(58deg) rotateZ("+rz+"deg) translateZ(-20px)":"rotateX(0deg) rotateZ(0deg)";
+    view.classList.toggle("is3d",mode==="3d");$("#vhint").textContent=mode==="3d"?"тягни, щоб обертати":"вид зверху — це графічна модель";
+  }
+  $$(".vbtns button",view).forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();mode=b.getAttribute("data-m");$$(".vbtns button",view).forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});build();});});
+  var drag=null;
+  view.addEventListener("pointerdown",function(e){if(mode!=="3d"||e.target.closest(".vbtns"))return;drag=e.clientX;floor.classList.add("drag");try{view.setPointerCapture(e.pointerId);}catch(er){}});
+  view.addEventListener("pointermove",function(e){if(drag===null)return;rz+=(e.clientX-drag)*0.4;drag=e.clientX;apply();});
+  function end(){drag=null;floor.classList.remove("drag");}
+  view.addEventListener("pointerup",end);view.addEventListener("pointercancel",end);
+  Object.keys(IN).forEach(function(k){IN[k].addEventListener("input",build);});
+  window.addEventListener("resize",build);
+  $("#m3chk").addEventListener("click",function(){
+    var ok=0,bad=[];
+    Object.keys(IN).forEach(function(k){var g=+IN[k].value===GOAL[k],s=IN[k].parentNode;if(g)ok++;else bad.push($("label",s).textContent.toLowerCase());s.classList.toggle("right",g);s.classList.toggle("wrong",!g);});
+    P.m3=Math.max(P.m3,ok===5?2:Math.floor(ok/5*2*10)/10);
+    var m=$("#m3msg");m.className="msg "+(ok===5?"ok":"no");
+    m.textContent=ok===5?"Модель відповідає паспорту кабінету! Подивись її в обох виглядах.":"Не збігається з паспортом: "+bad.join(", ")+".";
+    update();
+  });
+  function rs(){IN.a.value=10;IN.b.value=5;IN.w.value=2;IN.r.value=2;IN.n.value=3;mode="3d";rz=-32;$$(".vbtns button",view).forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-m")==="3d"?"true":"false");});$("#m3msg").textContent="";P.m3=0;build();}
+  rs();resets.push(rs);
+})();
+
+/* ===== CALC ===== */
+(function(){
+  var cin=$("#cin"),out=$("#cout");
+  cin.addEventListener("input",function(){
+    var s=cin.value.replace(/,/g,".").replace(/·|×/g,"*").replace(/:|÷/g,"/").replace(/−/g,"-");
+    if(!s.trim()){out.textContent="= ";return;}
+    if(!/^[0-9+\-*/().\s]+$/.test(s)){out.textContent="= ?";return;}
+    try{var r=(new Function("return ("+s+");"))();out.textContent=(typeof r==="number"&&isFinite(r))?"= "+fmt(r):"= ?";}catch(e){out.textContent="= …";}
+  });
+  resets.push(function(){cin.value="";out.textContent="= ";});
+})();
+
+/* ===== MATH ===== */
+(function(){
+  var F=["S = a · b","P = 2 · (a + b)","k = ряди · парт у ряду","N = 2 · k","C = S · 350","L = P − 1"];
+  var Q=[
+    ["Площа підлоги кабінету, м²",0,48],
+    ["Периметр кабінету, м",1,28],
+    ["Скільки всього учнівських парт",2,12],
+    ["Скільки учнів може сидіти в кабінеті",3,24],
+    ["Лінолеум коштує 350 грн за 1 м². Скільки коштує лінолеум на всю підлогу, грн",4,16800],
+    ["Скільки метрів плінтуса треба (уздовж стін, крім дверей шириною 1 м)",5,27]
+  ];
+  var host=$("#math");
+  function build(){
+    host.innerHTML="";$("#mmsg").textContent="";
+    Q.forEach(function(q,i){
+      var r=el("div","mrow");r.innerHTML='<span class="q"><b>'+(i+1)+'.</b> '+q[0]+'</span>';
+      var s=el("select");s.setAttribute("aria-label","Формула для запитання "+(i+1));s.innerHTML='<option value="">формула…</option>'+F.map(function(f,j){return '<option value="'+j+'">'+f+'</option>';}).join("");
+      var inp=el("input");inp.setAttribute("aria-label","Відповідь на запитання "+(i+1));inp.inputMode="decimal";inp.placeholder="відповідь";
+      [s,inp].forEach(function(x){x.addEventListener("input",function(){r.classList.remove("right","wrong");});});
+      r.appendChild(s);r.appendChild(inp);host.appendChild(r);
+    });
+  }
+  $("#mchk").addEventListener("click",function(){
+    var ok=0,half=0;
+    $$(".mrow",host).forEach(function(r,i){
+      var f=$("select",r).value,v=parseFloat($("input",r).value.replace(/\s/g,"").replace(",","."));
+      var gf=f!==""&&+f===Q[i][1],gv=v===Q[i][2];
+      if(f===""&&isNaN(v)){r.classList.remove("right","wrong");return;}
+      if(gf&&gv)ok++;else if(gf||gv)half++;
+      r.classList.toggle("right",gf&&gv);r.classList.toggle("wrong",!(gf&&gv));
+    });
+    P.ma=Math.max(P.ma,ok*0.5);
+    var m=$("#mmsg");m.className="msg "+(ok===6?"ok":"no");
+    m.textContent=ok===6?"Усі обчислення правильні! Ти побудував(ла) й дослідив(ла) математичну модель.":"Повністю правильно: "+ok+" з 6."+(half?" Ще "+half+": правильна або формула, або відповідь.":"");
+    update();
+  });
+  build();resets.push(function(){P.ma=0;build();});
+})();
+
+/* ===== CONCLUSIONS ===== */
+(function(){
+  var M=["словесна","таблична","графічна","математична","комп’ютерна 3D"];
+  var E=["текстовий редактор","графічний редактор (Canva)","калькулятор","3D-конструктор"];
+  var Q=[
+    ["Новий учень має швидко знайти своє місце в кабінеті. Яка модель найзручніша?",M,"графічна"],
+    ["Завгосп порівнює кілька кабінетів за кількістю вікон і парт. Яка модель найзручніша?",M,"таблична"],
+    ["Треба дізнатися, скільки купити лінолеуму. Яка модель допоможе?",M,"математична"],
+    ["Оголошення на сайті школи про відкриття нового кабінету. Яка модель?",M,"словесна"],
+    ["Дизайнер хоче «пройтися» кабінетом до ремонту й подивитися з різних боків. Яка модель?",M,"комп’ютерна 3D"],
+    ["У якому середовищі зручніше будувати план кабінету з умовними позначеннями?",E,"графічний редактор (Canva)"]
+  ];
+  var host=$("#conc");
+  function build(){
+    host.innerHTML="";$("#cmsg").textContent="";
+    Q.forEach(function(q,i){var r=el("div","qrow");r.innerHTML='<label for="cc'+i+'">'+(i+1)+'. '+q[0]+'</label>';
+      var s=el("select");s.id="cc"+i;s.innerHTML='<option value="">—</option>'+shuffle(q[1]).map(function(o){return '<option>'+o+'</option>';}).join("");
+      s.addEventListener("change",function(){r.classList.remove("right","wrong");});r.appendChild(s);host.appendChild(r);});
+  }
+  $("#cchk").addEventListener("click",function(){
+    var ok=0;$$(".qrow",host).forEach(function(r,i){var s=$("select",r);if(!s.value){r.classList.remove("right","wrong");return;}var g=s.value===Q[i][2];if(g)ok++;r.classList.toggle("right",g);r.classList.toggle("wrong",!g);});
+    P.co=Math.max(P.co,ok/6);var m=$("#cmsg");m.className="msg "+(ok===6?"ok":"no");
+    m.textContent=ok===6?"Саме так: кожна модель — для своєї мети.":"Правильно "+ok+" з 6.";update();
+  });
+  build();resets.push(function(){P.co=0;build();});
+})();
+
+/* ===== SUMMARY ===== */
+var TB={w:"w",c:"c",m3:"m3",ma:"ma",co:"co"};
+function update(){
+  var tot=0,h='<tr><th>Завдання</th><th>Бали</th></tr>';
+  Object.keys(P).forEach(function(k){
+    tot+=P[k];h+='<tr><td>'+NAMES[k]+'</td><td>'+fmt(P[k])+' з '+MAX[k]+'</td></tr>';
+    var e=$("#"+PID[k]);if(e)e.textContent=fmt(P[k])+" з "+MAX[k];
+    var t=$('[data-tb="'+TB[k]+'"]');if(t)t.classList.toggle("full",Math.abs(P[k]-MAX[k])<1e-9);
+  });
+  h+='<tr><th>Разом</th><th>'+fmt(tot)+' з 12</th></tr>';$("#sumT").innerHTML=h;
+  var g=Math.round(tot);$("#gBig").textContent=g;$("#clk").textContent=fmt(tot)+" / 12";
+  var nm=nameIn.value.trim();$("#gWho").textContent=(nm?nm+", о":"О")+"цінка за практичну роботу: "+g;
+}
+
+/* ===== CLEAR ===== */
+var timer=null,cbtns=[$("#clearTop"),$("#clearBottom")];
+function clearAll(){resets.forEach(function(fn){fn();});Object.keys(P).forEach(function(k){P[k]=0;});update();window.scrollTo(0,0);}
+cbtns.forEach(function(btn){btn.addEventListener("click",function(){
+  if(!btn.getAttribute("data-ask")){cbtns.forEach(function(b){b.setAttribute("data-ask","1");b.textContent="Точно очистити? Натисни ще раз";});
+    timer=setTimeout(function(){cbtns.forEach(function(b){b.removeAttribute("data-ask");b.textContent="Очистити";});},4000);}
+  else{clearTimeout(timer);cbtns.forEach(function(b){b.removeAttribute("data-ask");b.textContent="Очистити";});clearAll();}});});
+
+update();
+})();
+</script>
+</body>
+</html>
