@@ -169,6 +169,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[t
 .qrow.right{border-color:var(--ok);background:var(--ok-bg)}
 .qrow.wrong{border-color:var(--bad);background:var(--bad-bg)}
 
+
+/* results shot */
+.shot{background:#fff;color:#152033;border:2px solid #152033;border-radius:14px;padding:18px;max-width:900px}
+.sh-head{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #152033;padding-bottom:12px;margin-bottom:12px}
+.sh-k{font:700 11px "Fira Code",monospace;letter-spacing:.06em;color:#EA580C}
+.sh-t{font:700 19px "Pixelify Sans","Rubik",sans-serif;line-height:1.2;margin:4px 0}
+.sh-who{font-size:15px;color:#334155}
+.sh-grade{text-align:center;flex:none;background:#152033;color:#fff;border-radius:12px;padding:8px 16px}
+.sh-grade b{display:block;font:700 46px/1 "Pixelify Sans",sans-serif;color:#FDBA74}
+.sh-grade span{font-size:12px}
+.sh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.sh-grid{grid-template-columns:1fr}.sh-head{flex-direction:column}}
+.sh-box{border:1.5px solid #CBD5E1;border-radius:10px;padding:10px 12px}
+.sh-box h4{margin:0 0 6px;font:700 14px "Rubik",sans-serif}
+.sh-box svg{width:100%;height:auto;display:block;background:#F8FAFC;border-radius:6px}
+.sh-p{font:500 12.5px "Fira Code",monospace;margin:6px 0 0}
+.shot .sum{font-size:13.5px}.shot .sum td,.shot .sum th{border-color:#E2E8F0;padding:5px 4px}
+.sh-t2{width:100%;border-collapse:collapse;font-size:13px}
+.sh-t2 td{border-bottom:1px solid #E2E8F0;padding:4px 4px;vertical-align:top}
+.sh-t2 td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+.sh-t2 .y{color:#0B7A3E}.sh-t2 .n{color:#B3261E}.sh-t2 .q{color:#64748B}
+.sh-foot{font-size:12px;color:#64748B;margin:10px 0 0}
 /* summary */
 .sum{width:100%;border-collapse:collapse;font-size:15px}
 .sum td,.sum th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
@@ -190,7 +212,7 @@ footer{margin:30px 0 20px;color:var(--mute);font-size:14px;display:flex;justify-
 <div class="wrap">
   <div class="top">
     <button type="button" class="btn red" id="clearTop">Очистити</button>
-    <div class="who"><label for="name">Ім’я</label><input id="name" type="text" autocomplete="off"></div>
+    <div class="who"><label for="name">Прізвище та ім’я</label><input id="name" type="text" autocomplete="off"></div>
   </div>
 
   <section class="win" style="--app:var(--sys)" aria-labelledby="h1">
@@ -242,18 +264,18 @@ footer{margin:30px 0 20px;color:var(--mute);font-size:14px;display:flex;justify-
 
   <!-- W1 WORD -->
   <section class="win" id="w1" style="--app:var(--word)">
-    <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Завдання 1 · Word / Google Документи — словесна й таблична моделі</span><span class="pts" id="pw">0 з 3</span></div>
+    <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Завдання 1 · Google Документи — словесна й таблична моделі</span><span class="pts" id="pw">0 з 3</span></div>
     <div class="menu" aria-hidden="true"><span>Файл</span><span>Основне</span><span>Вставлення</span><span>Макет</span><span>Вигляд</span></div>
     <div class="body two">
       <div>
         <ol class="steps" data-steps="w">
-          <li><span>Відкрий <b>Word</b> або <b>Google Документи</b>. Створи новий документ і збережи його як <b class="ui">ПР5_Прізвище</b>.</span><input type="checkbox" aria-label="Крок виконано"></li>
+          <li><span>Відкрий <b>Google Документи</b> (docs.google.com) → <b class="ui">Порожній документ</b>. Клацни «Документ без назви» вгорі ліворуч і назви документ <b class="ui">Прізвище Практична 5</b>, наприклад «Коваленко Практична 5».</span><input type="checkbox" aria-label="Крок виконано"></li>
           <li><span>Напиши заголовок <b>«Інформаційні моделі кабінету інформатики»</b>. Застосуй стиль <b class="ui">Заголовок 1</b>, вирівняй по центру.</span><input type="checkbox" aria-label="Крок виконано"></li>
           <li><span>Підзаголовок <b>«1. Словесна модель»</b>. Опиши кабінет своїми словами в 4–5 реченнях. Не переписуй паспорт дослівно — залиш лише те, що потрібно для ремонту й розсадки.</span><input type="checkbox" aria-label="Крок виконано"></li>
           <li><span>Підзаголовок <b>«2. Таблична модель»</b>. <b class="ui">Вставлення → Таблиця</b>: 2 стовпці × 8 рядків. Шапка: «Властивість», «Значення».</span><input type="checkbox" aria-label="Крок виконано"></li>
           <li><span>Заповни 7 властивостей: довжина, ширина, висота, кількість вікон, кількість рядів, парт у ряду, кількість учнів.</span><input type="checkbox" aria-label="Крок виконано"></li>
-          <li><span>Оформи таблицю: шапка жирна з заливкою (<b class="ui">Заливка</b>), межі всіх клітинок, вирівняй ширину стовпців.</span><input type="checkbox" aria-label="Крок виконано"></li>
-          <li><span>Підзаголовок <b>«3. Графічна модель»</b> — сюди вставиш план із Canva. Збережи документ <kbd>Ctrl</kbd>+<kbd>S</kbd>.</span><input type="checkbox" aria-label="Крок виконано"></li>
+          <li><span>Оформи таблицю: шапка жирна з заливкою (<b class="ui">Колір фону клітинки</b>), межі всіх клітинок, вирівняй ширину стовпців.</span><input type="checkbox" aria-label="Крок виконано"></li>
+          <li><span>Підзаголовок <b>«3. Графічна модель»</b> — сюди вставиш план із Canva. Google Документи зберігають зміни автоматично.</span><input type="checkbox" aria-label="Крок виконано"></li>
         </ol>
       </div>
       <div>
@@ -268,7 +290,7 @@ footer{margin:30px 0 20px;color:var(--mute);font-size:14px;display:flex;justify-
         </div>
         <div class="box" style="margin-top:12px"><h4>Самоперевірка (бали підтвердить учитель)</h4>
           <ul class="crit" data-crit="w">
-            <li><label><input type="checkbox" data-v="0.5"><span>Файл названо «ПР5_Прізвище», є заголовок</span><b>0,5</b></label></li>
+            <li><label><input type="checkbox" data-v="0.5"><span>Документ названо «Прізвище Практична 5», є заголовок</span><b>0,5</b></label></li>
             <li><label><input type="checkbox" data-v="1"><span>Словесна модель: 4–5 речень з істотними властивостями</span><b>1</b></label></li>
             <li><label><input type="checkbox" data-v="1"><span>Таблична модель: 7 властивостей зі значеннями</span><b>1</b></label></li>
             <li><label><input type="checkbox" data-v="0.5"><span>Таблицю оформлено: жирна шапка, заливка, межі</span><b>0,5</b></label></li>
@@ -292,7 +314,7 @@ footer{margin:30px 0 20px;color:var(--mute);font-size:14px;display:flex;justify-
           <li><span>Дошка — темна смужка на короткій стіні, поряд стіл учителя (сірий прямокутник). Вікна — 3 блакитні смужки на довгій стіні. Двері — коричнева смужка 100 px на протилежній стіні біля дошки.</span><input type="checkbox" aria-label="Крок виконано"></li>
           <li><span>Текст (<kbd>T</kbd>): назва «План кабінету інформатики (вид зверху)» і підписи розмірів «8 м» та «6 м» біля стін.</span><input type="checkbox" aria-label="Крок виконано"></li>
           <li><span>Легенда (умовні позначення): маленький квадратик кожного кольору + підпис: парта, стіл учителя, дошка, вікно, двері.</span><input type="checkbox" aria-label="Крок виконано"></li>
-          <li><span><b class="ui">Share → Download → PNG</b>. У документі під «3. Графічна модель»: <b class="ui">Вставлення → Зображення</b>, зміни розмір кутовим маркером. Збережи документ.</span><input type="checkbox" aria-label="Крок виконано"></li>
+          <li><span><b class="ui">Share → Download → PNG</b>. У документі під «3. Графічна модель»: <b class="ui">Вставлення → Зображення → Завантажити з комп’ютера</b>, зміни розмір кутовим маркером.</span><input type="checkbox" aria-label="Крок виконано"></li>
         </ol>
       </div>
       <div>
@@ -370,12 +392,33 @@ footer{margin:30px 0 20px;color:var(--mute);font-size:14px;display:flex;justify-
     </div>
   </section>
 
-  <!-- SUMMARY -->
-  <section class="win" id="sum" style="--app:var(--sys)">
-    <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Підсумок.log</span></div>
+  <!-- RESULTS -->
+  <section class="win" id="res" style="--app:#0EA5E9">
+    <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Результати.png — зроби знімок і встав у Google Документ</span></div>
     <div class="body">
-      <table class="sum" id="sumT"></table>
-      <div class="grade"><span class="big" id="gBig">0</span><div><b id="gWho">Оцінка за практичну роботу</b><br><span class="note">Бали за завдання 1 і 2 — самоперевірка. Покажи вчителю документ із планом, і він підтвердить оцінку.</span></div></div>
+      <div class="shot" id="shot">
+        <div class="sh-head">
+          <div><div class="sh-k">ПРАКТИЧНА РОБОТА № 5 · ІНФОРМАТИКА, 6 КЛАС</div><div class="sh-t">Побудова інформаційних моделей у різних програмних середовищах</div><div class="sh-who" id="shWho"></div></div>
+          <div class="sh-grade"><b id="gBig">0</b><span>з 12</span></div>
+        </div>
+        <div class="sh-grid">
+          <div class="sh-box"><h4>Бали</h4><table class="sum" id="sumT"></table></div>
+          <div class="sh-box"><h4>3. Комп’ютерна модель кабінету <span id="shM3"></span></h4><svg viewBox="0 0 260 190" id="shPlan" role="img" aria-label="План кабінету за моделлю учня"></svg><p class="sh-p" id="shPar"></p></div>
+          <div class="sh-box"><h4>4. Математична модель</h4><table class="sh-t2" id="shMath"></table></div>
+          <div class="sh-box"><h4>5. Висновки</h4><table class="sh-t2" id="shConc"></table></div>
+        </div>
+        <p class="sh-foot">Бали за завдання 1 і 2 — самоперевірка учня, їх підтверджує вчитель за документом.</p>
+      </div>
+
+      <h3 style="margin-top:22px">Як здати роботу</h3>
+      <ol class="steps" style="--app:#0EA5E9">
+        <li><span>Перевір, що в завданнях 3, 4 і 5 ти натиснув(ла) «Перевірити», — тоді в картці з’являться позначки ✓ і ✗.</span></li>
+        <li><span>Натисни <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>. Угорі екрана вибери <b class="ui">Прямокутник</b> і виділи мишею всю картку результатів — від назви до нижнього рядка. Знімок скопіюється автоматично. <span class="note">(На Mac: <kbd>Cmd</kbd> + <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd>.)</span></span></li>
+        <li><span>Відкрий свій документ із завдання 1. Якщо його ще немає — <b class="ui">docs.google.com → Порожній документ</b>.</span></li>
+        <li><span>Перевір назву документа: <b class="ui" id="docName">Прізвище Практична 5</b>. Щоб змінити, клацни на назву вгорі ліворуч.</span></li>
+        <li><span>Постав курсор у кінець документа, напиши підзаголовок <b>«4. Результати»</b> і натисни <kbd>Ctrl</kbd> + <kbd>V</kbd> — знімок вставиться.</span></li>
+        <li><span>Google Документи зберігають усе самі. Покажи документ учителю.</span></li>
+      </ol>
     </div>
   </section>
 
@@ -384,12 +427,13 @@ footer{margin:30px 0 20px;color:var(--mute);font-size:14px;display:flex;justify-
 
 <nav class="taskbar" aria-label="Панель завдань">
   <a href="#tz" style="--app:var(--sys)"><i></i>ТЗ</a>
-  <a href="#w1" style="--app:var(--word)" data-tb="w"><i></i>1 Word</a>
+  <a href="#w1" style="--app:var(--word)" data-tb="w"><i></i>1 Документ</a>
   <a href="#w2" style="--app:var(--canva)" data-tb="c"><i></i>2 Canva</a>
   <a href="#w3" style="--app:var(--m3d)" data-tb="m3"><i></i>3 3D</a>
   <a href="#w4" style="--app:var(--calc)" data-tb="ma"><i></i>4 Обчислення</a>
   <a href="#w5" style="--app:var(--conc)" data-tb="co"><i></i>5 Висновки</a>
-  <a href="#sum" class="clk" id="clk">0 / 12</a>
+  <a href="#res" style="--app:#0EA5E9"><i></i>Результати</a>
+  <a href="#res" class="clk" id="clk">0 / 12</a>
 </nav>
 
 <script>
@@ -404,7 +448,7 @@ var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce
 var store={get:function(k){try{return window.localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}};
 var resets=[];
 var P={w:0,c:0,m3:0,ma:0,co:0},MAX={w:3,c:3,m3:2,ma:3,co:1};
-var NAMES={w:"1. Word: словесна й таблична моделі (самоперевірка)",c:"2. Canva: графічна модель (самоперевірка)",m3:"3. 3D-конструктор: комп’ютерна модель",ma:"4. Математична модель",co:"5. Висновки"};
+var NAMES={w:"1. Google Документи: словесна й таблична моделі (самоперевірка)",c:"2. Canva: графічна модель (самоперевірка)",m3:"3. 3D-конструктор: комп’ютерна модель",ma:"4. Математична модель",co:"5. Висновки"};
 var PID={w:"pw",c:"pc",m3:"p3",ma:"p4",co:"p5"};
 
 var nameIn=$("#name");nameIn.value=store.get("u29_name")||"";
@@ -420,7 +464,7 @@ nameIn.addEventListener("input",function(){store.set("u29_name",nameIn.value);up
 })();
 
 /* step checkboxes */
-$$("ol.steps").forEach(function(ol){
+$$("ol.steps[data-steps]").forEach(function(ol){
   $$("li",ol).forEach(function(li){var c=$("input",li);c.addEventListener("change",function(){li.classList.toggle("dn",c.checked);});});
   resets.push(function(){$$("li",ol).forEach(function(li){$("input",li).checked=false;li.classList.remove("dn");});});
 });
@@ -490,7 +534,7 @@ $$("ul.crit").forEach(function(ul){
   $("#m3chk").addEventListener("click",function(){
     var ok=0,bad=[];
     Object.keys(IN).forEach(function(k){var g=+IN[k].value===GOAL[k],s=IN[k].parentNode;if(g)ok++;else bad.push($("label",s).textContent.toLowerCase());s.classList.toggle("right",g);s.classList.toggle("wrong",!g);});
-    P.m3=Math.max(P.m3,ok===5?2:Math.floor(ok/5*2*10)/10);
+    P.m3=ok===5?2:Math.floor(ok/5*2*10)/10;
     var m=$("#m3msg");m.className="msg "+(ok===5?"ok":"no");
     m.textContent=ok===5?"Модель відповідає паспорту кабінету! Подивись її в обох виглядах.":"Не збігається з паспортом: "+bad.join(", ")+".";
     update();
@@ -588,8 +632,45 @@ function update(){
   });
   h+='<tr><th>Разом</th><th>'+fmt(tot)+' з 12</th></tr>';$("#sumT").innerHTML=h;
   var g=Math.round(tot);$("#gBig").textContent=g;$("#clk").textContent=fmt(tot)+" / 12";
-  var nm=nameIn.value.trim();$("#gWho").textContent=(nm?nm+", о":"О")+"цінка за практичну роботу: "+g;
+  shot();
 }
+
+
+/* ===== RESULTS CARD ===== */
+function shot(){
+  var nm=nameIn.value.trim(),d=new Date();
+  $("#shWho").textContent=(nm||"Прізвище та ім’я не вказано")+" · "+d.toLocaleDateString("uk-UA")+", "+d.toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"});
+  $("#docName").textContent=(nm?nm.split(/\s+/)[0]:"Прізвище")+" Практична 5";
+  /* 3D params + plan */
+  var v={a:+$("#ra").value,b:+$("#rb").value,w:+$("#rw").value,r:+$("#rr").value,n:+$("#rn").value};
+  $("#shPar").textContent=v.a+" × "+v.b+" м · вікон: "+v.w+" · рядів: "+v.r+" · парт у ряду: "+v.n;
+  var okM=v.a===8&&v.b===6&&v.w===3&&v.r===3&&v.n===4,chk=P.m3>0||$$("#w3 .sl.right,#w3 .sl.wrong").length>0;
+  $("#shM3").innerHTML=okM&&chk?'<span style="color:#0B7A3E">✓</span>':(chk?'<span style="color:#B3261E">✗ не відповідає паспорту</span>':'<span style="color:#64748B">— не перевірено</span>');
+  var W=230,u=Math.min(W/v.a,150/v.b),ox=(260-v.a*u)/2,oy=14,s="";
+  s+='<rect x="'+ox+'" y="'+oy+'" width="'+(v.a*u)+'" height="'+(v.b*u)+'" fill="#F2E3C6" stroke="#5B4636" stroke-width="2"/>';
+  for(var i=0;i<v.w;i++){var cx=ox+(i+1)*v.a*u/(v.w+1);s+='<rect x="'+(cx-0.6*u)+'" y="'+(oy-3)+'" width="'+(1.2*u)+'" height="6" fill="#60A5FA"/>';}
+  s+='<rect x="'+(ox-3)+'" y="'+(oy+v.b*u*0.25)+'" width="6" height="'+(v.b*u*0.5)+'" fill="#1F3B2D"/>';
+  s+='<rect x="'+(ox+0.6*u)+'" y="'+(oy+v.b*u-3)+'" width="'+u+'" height="6" fill="#A16207"/>';
+  s+='<rect x="'+(ox+0.7*u)+'" y="'+(oy+v.b*u/2-0.6*u)+'" width="'+(0.7*u)+'" height="'+(1.2*u)+'" fill="#64748B"/>';
+  var x0=2,x1=v.a-0.4,sx=(x1-x0)/v.n,sy=(v.b-1)/v.r,dw=Math.max(0.3,Math.min(1.2,sx-0.35)),dd=Math.max(0.2,Math.min(0.6,sy-0.6));
+  for(var r=0;r<v.r;r++)for(var n=0;n<v.n;n++)s+='<rect x="'+(ox+(x0+sx*(n+.5)-dw/2)*u)+'" y="'+(oy+(0.5+sy*(r+.5)-dd/2)*u)+'" width="'+(dw*u)+'" height="'+(dd*u)+'" fill="#F59E0B" stroke="#7C4A03"/>';
+  s+='<text x="130" y="'+(oy+v.b*u+16)+'" text-anchor="middle" font-family="Fira Code,monospace" font-size="11" fill="#5B4636">'+v.a+' м × '+v.b+' м</text>';
+  $("#shPlan").innerHTML=s;
+  function mark(row){return row.classList.contains("right")?'<span class="y">✓</span>':(row.classList.contains("wrong")?'<span class="n">✗</span>':'<span class="q">—</span>');}
+  function esc(t){return String(t).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];});}
+  var h="";
+  $$("#math .mrow").forEach(function(row,i){var se=$("select",row),val=$("input",row).value.trim();
+    var f=se.value!==""?se.options[se.selectedIndex].text:"формулу не обрано";
+    h+='<tr><td>'+(i+1)+'. '+esc(f)+' = '+(val?esc(val):"…")+'</td><td>'+mark(row)+'</td></tr>';});
+  $("#shMath").innerHTML=h;
+  h="";
+  $$("#conc .qrow").forEach(function(row,i){var se=$("select",row);h+='<tr><td>'+(i+1)+'. '+(se.value?esc(se.value):"не обрано")+'</td><td>'+mark(row)+'</td></tr>';});
+  $("#shConc").innerHTML=h;
+}
+document.addEventListener("change",function(e){if(e.target.closest&&e.target.closest("#w3,#w4,#w5"))shot();});
+document.addEventListener("input",function(e){if(!(e.target.closest&&e.target.closest("#w3")))return;
+  if(P.m3>0){P.m3=0;var m=$("#m3msg");m.className="msg";m.textContent="Модель змінено — натисни «Перевірити модель» ще раз.";$$("#w3 .sl").forEach(function(s){s.classList.remove("right","wrong");});update();}else shot();});
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#mchk,#cchk,#m3chk"))setTimeout(shot,0);});
 
 /* ===== CLEAR ===== */
 var timer=null,cbtns=[$("#clearTop"),$("#clearBottom")];
